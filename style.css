@@ -1,0 +1,443 @@
+/* Нулиране на отстоянията */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: sans-serif;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-size: 1rem;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+/* Primary container by design */
+main {
+    display: flex;
+    flex-direction: column;
+    width: 1000px;
+    max-width: 90%;
+    margin: 0 auto;
+    padding-top: 3rem;
+    gap: 2rem;
+}
+
+#container-top-header {
+    display: flex;
+    justify-content: space-between;
+}
+
+button:focus-visible {
+    outline: 2px solid #E8DFA8;
+    outline-offset: 3px;
+}
+
+.personal-best {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.personal-best p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+/* Writing Screen */
+#test-screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* Single-row bar with settings and statistics */
+#wpm-container-settings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #222228;
+    width: 100%;
+}
+
+.stats-left {
+    display: flex;
+    gap: 1rem;
+}
+
+.controls-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+#acc-val {
+    color: #D75D6A;
+}
+
+#time-val {
+    color: #FBE582;
+}
+
+.stat-box,
+.setting-group .label {
+    font-size: 1rem;
+    color: #A0A0AF;
+}
+
+.setting-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Design for the rounded capsule containers for the menus */
+.capsule {
+    display: inline-flex;
+    border-radius: .5rem;
+    padding: 2px;
+}
+
+.capsule .btn {
+    background: none;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    padding: 6px 16px;
+    margin: .3rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.capsule .btn:hover {
+    color: #ffffff;
+}
+
+/* Active button with a solid blue fill */
+.capsule .btn.active {
+    color: #2080D8;
+    border: 1px solid #154D80;
+    font-weight: 600;
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background-color: #323238;
+}
+
+/* Text passage */
+.text-passage {
+    font-size: 24px;
+    line-height: 1.6;
+    color: #7c7c8a;
+    letter-spacing: 0.5px;
+    margin: 40px 0;
+    cursor: text;
+    user-select: none;
+    text-align: justify;
+    word-break: break-word;
+}
+
+/* Blur effect before start */
+.text-passage.blur-text {
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+/* Classes for coloring letters */
+.text-passage span.correct {
+    color: #00b37e;
+}
+
+.text-passage span.incorrect {
+    color: #f75a68;
+    text-decoration: underline;
+    background-color: rgba(247, 90, 104, 0.1);
+}
+
+/* Cursor */
+.text-passage span.cursor {
+    position: relative;
+    color: #fff;
+}
+
+.text-passage span.cursor::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 2px;
+    height: 1.2em;
+    background-color: #00b37e;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Start button */
+.start-container {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-start {
+    padding: 12px 28px;
+    color: #fff;
+    background-color: #024499;
+    border-radius: .5rem;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-start:hover {
+    background-color: #0062df;
+}
+
+.start-hint {
+    color: #7c7c8a;
+    font-size: .8rem;
+    margin-top: .7rem;
+}
+
+/* Class for hiding screens */
+.hidden {
+    display: none !important;
+}
+
+/* Class for hiding elements while keeping them accessible to screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================
+   RESULTS SCREEN
+   ========================================== */
+#results-screen {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding-top: 2rem;
+}
+
+.results-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* A common container that keeps everything in one place */
+.success-icon-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 128px;
+    margin: 0 auto;
+}
+
+/* --- CONCENTRIC CIRCLES (Behind the green icon) --- */
+
+/* The container centers the icon. */
+.success-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px auto;
+
+}
+
+/* green icon */
+.success-icon {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- CONCENTRIC CIRCLES --- */
+.success-icon::before {
+    content: "";
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background-color: rgba(0, 179, 126, 0.15);
+    z-index: -1;
+}
+
+.success-icon::after {
+    content: "";
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    background-color: rgba(0, 179, 126, 0.05);
+    z-index: -2;
+}
+
+/* --- DECORATIVE STARS --- */
+.star {
+    position: absolute;
+    font-size: 28px;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* We shift the red star to the left and upwards relative to the green circle. */
+.star-red {
+    left: -418px;
+    top: 94px;
+    color: #ff5e7e;
+}
+
+/* We shift the yellow star to the right and downwards relative to the green circle. */
+.star-yellow {
+    right: -399px;
+    top: 389px;
+    color: #f1c40f;
+    transform: rotate(15deg);
+}
+
+.results-container h2 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin: 0 0 10px 0;
+}
+
+.results-container p {
+    color: #7c7c8a;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* The three boxes with borders */
+.result-stats-grid {
+    display: flex;
+    gap: 24px;
+    margin: 40px 0;
+    width: 100%;
+    justify-content: center;
+}
+
+.res-box {
+    border: 1px solid #323238;
+    border-radius: 8px;
+    padding: 20px;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #18181c;
+}
+
+.res-label {
+    font-size: 0.85rem;
+    color: #7c7c8a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.res-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.text-green {
+    color: #00b37e;
+}
+
+.text-red {
+    color: #f75a68;
+}
+
+/* The Go Again button (White and rounded) */
+.btn-restart {
+    background-color: #ffffff;
+    color: #121212;
+    border: none;
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 9999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-restart:hover {
+    background-color: #e2e8f0;
+}
+
+/* Footer */
+.attribution {
+    text-align: center;
+    color: #998c8c;
+    margin-top: 60px;
+    font-size: 1rem;
+    width: 100%;
+    padding: 2rem 0;
+}
+
+.attribution a {
+    color: #167CFF;
+    text-decoration: none;
+}
+
+@media (max-width: 885px) {
+    #wpm-container-settings {
+        flex-wrap: wrap;
+        flex-direction: column;
+    }
+
+    .controls-right {
+        flex-direction: column;
+    }
+}
+
+@media (max-width:553px) {
+    #container-top-header {
+        flex-wrap: wrap;
+        padding: 0 6rem;
+    }
+
+    .personal-best {
+        margin: 1rem 0;
+        padding: 0 1.4rem;
+    }
+}
